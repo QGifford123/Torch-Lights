@@ -5,10 +5,11 @@
   #include <avr/power.h>
 #endif
 #define NUMPIXELS 16
+#define DEBUG true
 
 
 int inputPin = 39;
-int outputPin = 6;
+int outputPin = 4;
 int value;
 bool solvedPuzzle = false;
 
@@ -38,6 +39,7 @@ void setup() {
     clock_prescale_set(clock_div_1);
   #endif
   pixels.begin();
+  pixels.fill((0, 0, 0));
   pinMode(A3, ANALOG);
   Serial.begin(115200);
   //pinMode(21, OUTPUT);
@@ -50,8 +52,11 @@ void loop() {
   pixels.clear();
   value = analogRead(A3);
   Serial.println(value);
-  if (value < 1500) {
+  if (value < 10) {
     solvePuzzle();
+    if(DEBUG) {
+      Serial.println("Puzzle solved");
+    }
   }
   me.update();
   if (solvedPuzzle) {
