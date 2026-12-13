@@ -8,8 +8,8 @@
 #define DEBUG true
 
 
-int inputPin = 39;
-int outputPin = 4;
+const int inputPin = 39;
+const int outputPin = 4;
 int value;
 bool solvedPuzzle = false;
 
@@ -17,6 +17,7 @@ Adafruit_NeoPixel pixels(NUMPIXELS, outputPin, NEO_GRB + NEO_KHZ800);
 
 void solvePuzzle() {
   solvedPuzzle = true;
+  me.call_remote_fn("Final Egg Electromag", "Solve Egglectromagnet")
 }
 
 void resetPuzzle() {
@@ -39,7 +40,8 @@ void setup() {
     clock_prescale_set(clock_div_1);
   #endif
   pixels.begin();
-  pixels.fill((0, 0, 0));
+  pixels.clear();
+  pixels.show();
   pinMode(A3, ANALOG);
   Serial.begin(115200);
   //pinMode(21, OUTPUT);
