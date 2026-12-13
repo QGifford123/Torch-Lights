@@ -15,16 +15,18 @@ bool solvedPuzzle = false;
 
 Adafruit_NeoPixel pixels(NUMPIXELS, outputPin, NEO_GRB + NEO_KHZ800);
 
+
+
+MuddEscapes &me = MuddEscapes::getInstance();
+
 void solvePuzzle() {
   solvedPuzzle = true;
-  me.call_remote_fn("Final Egg Electromag", "Solve Egglectromagnet")
+  me.call_remote_fn("Final Egg Electromag", "Solve Egglectromagnet");
 }
 
 void resetPuzzle() {
   solvedPuzzle = false;
 }
-
-MuddEscapes &me = MuddEscapes::getInstance();
 
 muddescapes_callback callbacks[]{{"Solve Torch Lights", solvePuzzle}, 
   {"Reset Torch Lights", resetPuzzle}, 
